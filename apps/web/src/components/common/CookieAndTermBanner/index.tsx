@@ -42,8 +42,8 @@ export const CookieAndTermBanner = ({
     defaultValues: {
       [CookieAndTermType.TERMS]: true,
       [CookieAndTermType.NECESSARY]: true,
-      [CookieAndTermType.UPDATES]: isOfficialHost ? (cookies[CookieAndTermType.UPDATES] ?? false) : false,
-      [CookieAndTermType.ANALYTICS]: isOfficialHost ? (cookies[CookieAndTermType.ANALYTICS] ?? false) : false,
+      [CookieAndTermType.UPDATES]: isOfficialHost ? cookies[CookieAndTermType.UPDATES] ?? false : false,
+      [CookieAndTermType.ANALYTICS]: cookies[CookieAndTermType.ANALYTICS] ?? false,
       ...(warningKey ? { [warningKey]: true } : {}),
     },
   })
@@ -53,6 +53,7 @@ export const CookieAndTermBanner = ({
     dispatch(
       saveCookieAndTermConsent({
         ...values,
+        ...(!isOfficialHost ? { [CookieAndTermType.UPDATES]: false } : {}),
         termsVersion: metadata.version,
       }),
     )
@@ -60,8 +61,7 @@ export const CookieAndTermBanner = ({
   }
 
   const handleAcceptAll = () => {
-    if (!isOfficialHost) return
-    setValue(CookieAndTermType.UPDATES, true)
+    setValue(CookieAndTermType.UPDATES, isOfficialHost)
     setValue(CookieAndTermType.ANALYTICS, true)
     setTimeout(handleAccept, 300)
   }
