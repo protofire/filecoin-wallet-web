@@ -34,48 +34,46 @@ const CookieOptionsList = ({ control }: { control: Control<CookieFormData> }): R
       </Box>
 
       {isOfficialHost ? (
-        <>
-          <Box sx={styles.optionBox}>
-            <Controller
-              name={CookieAndTermType.UPDATES}
-              control={control}
-              render={({ field }) => (
-                <CookieCheckbox
-                  checkboxProps={{
-                    ...field,
-                    checked: field.value,
-                    id: 'beamer',
-                  }}
-                  label="Beamer"
-                  checked={field.value}
-                />
-              )}
-            />
-            <br />
-            <Typography variant="body2">New features and product announcements</Typography>
-          </Box>
-
-          <Box>
-            <Controller
-              name={CookieAndTermType.ANALYTICS}
-              control={control}
-              render={({ field }) => (
-                <CookieCheckbox
-                  checkboxProps={{
-                    ...field,
-                    checked: field.value,
-                    id: 'ga',
-                  }}
-                  label="Analytics"
-                  checked={field.value}
-                />
-              )}
-            />
-            <br />
-            <Typography variant="body2">Analytics tools to understand usage patterns.</Typography>
-          </Box>
-        </>
+        <Box sx={styles.optionBox}>
+          <Controller
+            name={CookieAndTermType.UPDATES}
+            control={control}
+            render={({ field }) => (
+              <CookieCheckbox
+                checkboxProps={{
+                  ...field,
+                  checked: field.value,
+                  id: 'beamer',
+                }}
+                label="Beamer"
+                checked={field.value}
+              />
+            )}
+          />
+          <br />
+          <Typography variant="body2">New features and product announcements</Typography>
+        </Box>
       ) : null}
+
+      <Box>
+        <Controller
+          name={CookieAndTermType.ANALYTICS}
+          control={control}
+          render={({ field }) => (
+            <CookieCheckbox
+              checkboxProps={{
+                ...field,
+                checked: field.value,
+                id: 'ga',
+              }}
+              label="Analytics"
+              checked={field.value}
+            />
+          )}
+        />
+        <br />
+        <Typography variant="body2">Analytics tools to understand usage patterns.</Typography>
+      </Box>
     </Grid>
   )
 }
